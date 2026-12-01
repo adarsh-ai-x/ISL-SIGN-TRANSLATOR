@@ -1,0 +1,15 @@
+﻿__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.env
+.vscode/
+.idea/
+data/*.csv
+models/*.joblib
+models/metrics.json

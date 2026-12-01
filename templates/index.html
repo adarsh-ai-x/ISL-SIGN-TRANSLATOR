@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISL Sign Translator — Major Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🤟</span>
+      <div>
+        <h1>ISL Sign Translator</h1>
+        <p>Hand Landmarks + ML Classifier + Speech &amp; Hindi Output</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span id="pillModel" class="pill off">ML Model ✗</span>
+      <span id="pillCam" class="pill off">Camera off</span>
+    </div>
+  </header>
+
+  <div id="banner" class="banner">
+    <span><strong>Tip:</strong> Train the ML model from starter/collected data for real ML predictions &amp; evaluation metrics.</span>
+    <button id="btnTrainNow" class="btn small primary">⚡ Train ML Model</button>
+  </div>
+
+  <main class="grid">
+    <section class="card cam">
+      <div class="card-head">
+        <h2>Live Camera</h2>
+        <div class="btns">
+          <button id="btnStart" class="btn primary">▶ Start Camera</button>
+          <button id="btnStop" class="btn" disabled>■ Stop</button>
+        </div>
+      </div>
+
+      <div class="video-wrap" id="videoWrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="placeholder" class="placeholder">
+          Camera is off.<br>Click <b>Start Camera</b> and allow browser access.
+        </div>
+      </div>
+
+      <div class="settings">
+        <label>Threshold <b id="thrVal">65%</b>
+          <input type="range" id="thr" min="40" max="95" value="65">
+        </label>
+        <label>FPS
+          <select id="fps">
+            <option value="8">8 fps</option>
+            <option value="12" selected>12 fps</option>
+            <option value="15">15 fps</option>
+          </select>
+        </label>
+        <label>Engine
+          <select id="modeSelect">
+            <option value="true" selected>ML Model (MLP)</option>
+            <option value="false">Rule Baseline</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="showLm" checked> Landmarks</label>
+      </div>
+    </section>
+
+    <section class="card pred">
+      <div class="card-head">
+        <h2>Prediction</h2>
+        <span id="badgeMode" class="badge">—</span>
+      </div>
+      <div id="bigSign" class="big-sign">–</div>
+      <div class="conf">
+        <div class="conf-bar"><div id="confFill"></div></div>
+        <span id="confText">0%</span>
+      </div>
+      <div id="hint" class="hint">Start camera and show a hand sign.</div>
+      <div class="metrics">
+        <span>Hands: <b id="mHands">0</b></span>
+        <span>Latency: <b id="mLat">–</b></span>
+        <span>Acc: <b id="mAcc">–</b></span>
+      </div>
+    </section>
+
+    <section class="card sent">
+      <div class="card-head">
+        <h2>Translated Sentence</h2>
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+      </div>
+      <textarea id="sentence" rows="3" placeholder="Recognised words appear here; you can also edit manually."></textarea>
+      <div id="hindiBox" class="hindi hidden"></div>
+      <div class="btn-row">
+        <button id="btnSpeak" class="btn primary">🔊 Speak</button>
+        <button id="btnSpace" class="btn">␣ Space</button>
+        <button id="btnBack" class="btn">⌫ Back</button>
+        <button id="btnPeriod" class="btn">. Period</button>
+        <button id="btnSave" class="btn">💾 Save</button>
+        <button id="btnClear" class="btn danger">✖ Clear</button>
+      </div>
+    </section>
+
+    <section class="card hist">
+      <div class="card-head">
+        <h2>Activity &amp; Saved</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="signs">Signs</button>
+          <button class="tab" data-tab="saved">Saved</button>
+        </div>
+      </div>
+      <ul id="histList" class="list">
+        <li class="empty">No records yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
